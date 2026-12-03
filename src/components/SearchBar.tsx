@@ -1,0 +1,3 @@
+"use client";
+import {Search} from "lucide-react";
+export function SearchBar({value,onChange}:{value:string;onChange:(value:string)=>void}){return <div className="relative"><Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/35"/><input type="search" value={value} onChange={event=>onChange(event.target.value)} placeholder="Search grilled chicken, fish, asun..." aria-label="Search menu" className="w-full rounded-full border border-white/10 bg-white/[.05] py-3.5 pl-11 pr-4 text-sm text-white placeholder:text-white/35 outline-none transition focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/10"/></div>}
