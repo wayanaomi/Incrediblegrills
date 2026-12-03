@@ -12,7 +12,7 @@ export function MobileCartBar({ onOpenCart }: { onOpenCart: () => void }) {
     <button
       type="button"
       onClick={onOpenCart}
-      className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-between rounded-full bg-brand-600 px-5 py-3 text-white shadow-lg transition-colors hover:bg-brand-700 md:hidden"
+      className="fixed inset-x-3 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-14 items-center justify-between rounded-full border border-white/10 bg-brand-600 px-5 py-3 text-white shadow-2xl shadow-black/40 transition-colors hover:bg-brand-700 active:scale-[0.99] md:hidden"
     >
       <span className="text-sm font-semibold">
         {totalItems} {totalItems === 1 ? "item" : "items"} in cart

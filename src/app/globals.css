@@ -2,3 +2,43 @@
 :root { color-scheme: dark; --background:#101010; --foreground:#f7f1e9; --brand-50:#fff0e8; --brand-100:#ffd4c2; --brand-200:#ffad8b; --brand-500:#ed3b25; --brand-600:#cf2418; --brand-700:#a91b14; --accent-500:#f58a24; --accent-600:#d96a12; }
 @theme inline { --color-background:var(--background); --color-foreground:var(--foreground); --font-sans:var(--font-geist-sans); --font-mono:var(--font-geist-mono); --color-brand-50:var(--brand-50); --color-brand-100:var(--brand-100); --color-brand-200:var(--brand-200); --color-brand-500:var(--brand-500); --color-brand-600:var(--brand-600); --color-brand-700:var(--brand-700); --color-accent-500:var(--accent-500); --color-accent-600:var(--accent-600); }
 *{box-sizing:border-box} html{scroll-behavior:smooth} body{background:radial-gradient(ellipse at 50% -20%,#32140f 0%,#101010 52rem);color:var(--foreground);font-family:Arial,Helvetica,sans-serif} button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}.scrollbar-hide::-webkit-scrollbar{display:none}
+
+
+/* Mobile shopping experience */
+html {
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+@media (max-width: 639px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
