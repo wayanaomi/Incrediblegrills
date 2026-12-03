@@ -147,7 +147,7 @@ export default function AdminDashboard() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
           <div className="flex items-center gap-3">
             <Logo className="[&_img]:h-16" />
-            <p className="text-xs text-gray-500">Incrediblegrills administration</p>
+            <p className="text-xs text-gray-700">Incrediblegrills administration</p>
           </div>
 
           <button
@@ -163,7 +163,7 @@ export default function AdminDashboard() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">Orders</h1>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-700">
               Manage customer orders and store activity.
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function AdminDashboard() {
             { label: "Paid revenue", value: formatNaira(summary.paidRevenue) },
           ].map((metric) => (
             <div key={metric.label} className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-              <p className="text-sm text-gray-500">{metric.label}</p>
+              <p className="text-sm text-gray-700">{metric.label}</p>
               <p className="mt-3 text-2xl font-bold text-gray-900">{metric.value}</p>
             </div>
           ))}
@@ -194,7 +194,7 @@ export default function AdminDashboard() {
         <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
           <div className="mb-5">
             <h2 className="text-lg font-bold text-gray-900">Order history</h2>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-700">
               Search orders and update their status.
             </p>
           </div>
@@ -205,13 +205,13 @@ export default function AdminDashboard() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search reference, customer or phone"
-              className="rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#cf2418]"
+              className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-[#cf2418]"
             />
 
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#cf2418]"
+              className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-[#cf2418]"
             >
               <option value="ALL">All order statuses</option>
               {statuses.map((status) => (
@@ -222,7 +222,7 @@ export default function AdminDashboard() {
             <select
               value={channelFilter}
               onChange={(event) => setChannelFilter(event.target.value)}
-              className="rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#cf2418]"
+              className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 outline-none focus:border-[#cf2418]"
             >
               <option value="ALL">All order channels</option>
               <option value="WEBSITE">Website</option>
@@ -237,11 +237,11 @@ export default function AdminDashboard() {
           )}
 
           {loading ? (
-            <p className="py-12 text-center text-sm text-gray-500">Loading orders...</p>
+            <p className="py-12 text-center text-sm text-gray-700">Loading orders...</p>
           ) : orders.length === 0 ? (
             <div className="py-14 text-center">
               <p className="font-semibold text-gray-700">No orders found</p>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-gray-700">
                 Orders matching these filters will appear here.
               </p>
             </div>
@@ -252,7 +252,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <p className="font-bold text-gray-900">{order.orderNumber}</p>
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="mt-1 text-sm text-gray-700">
                         {new Date(order.createdAt).toLocaleString()}
                       </p>
                     </div>
@@ -266,10 +266,10 @@ export default function AdminDashboard() {
                     <div>
                       <h3 className="text-sm font-semibold text-gray-900">Customer details</h3>
                       <p className="mt-2 text-sm text-gray-700">{order.customerName}</p>
-                      <p className="text-sm text-gray-600">{order.phone}</p>
-                      <p className="mt-1 text-sm text-gray-600">{order.deliveryAddress}</p>
+                      <p className="text-sm text-gray-700">{order.phone}</p>
+                      <p className="mt-1 text-sm text-gray-700">{order.deliveryAddress}</p>
                       {order.instructions && (
-                        <p className="mt-2 text-sm text-gray-500">
+                        <p className="mt-2 text-sm text-gray-700">
                           Instructions: {order.instructions}
                         </p>
                       )}
@@ -292,11 +292,11 @@ export default function AdminDashboard() {
 
                       <div className="mt-3 border-t border-gray-100 pt-3 text-sm">
                         <div className="flex justify-between">
-                          <span className="text-gray-500">Meal subtotal</span>
+                          <span className="text-gray-700">Meal subtotal</span>
                           <strong>{formatNaira(order.subtotal)}</strong>
                         </div>
                         <div className="mt-1 flex justify-between">
-                          <span className="text-gray-500">Delivery fee</span>
+                          <span className="text-gray-700">Delivery fee</span>
                           <span>{order.deliveryFee === null ? "To be confirmed" : formatNaira(order.deliveryFee)}</span>
                         </div>
                         {order.total !== null && (
@@ -310,7 +310,7 @@ export default function AdminDashboard() {
                   </div>
 
                   <div className="mt-5 grid gap-3 border-t border-gray-100 pt-4 sm:grid-cols-2">
-                    <label className="text-xs font-semibold text-gray-500">
+                    <label className="text-xs font-semibold text-gray-700">
                       ORDER STATUS
                       <select
                         value={order.status}
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
                       </select>
                     </label>
 
-                    <label className="text-xs font-semibold text-gray-500">
+                    <label className="text-xs font-semibold text-gray-700">
                       PAYMENT STATUS
                       <select
                         value={order.paymentStatus}
@@ -340,7 +340,7 @@ export default function AdminDashboard() {
                   </div>
 
                   {updating === order.id && (
-                    <p className="mt-3 text-xs text-gray-500">Saving update...</p>
+                    <p className="mt-3 text-xs text-gray-700">Saving update...</p>
                   )}
                 </article>
               ))}

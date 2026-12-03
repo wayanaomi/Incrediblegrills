@@ -273,10 +273,10 @@ export function CheckoutForm() {
         <h2 className="mb-2 text-base font-bold">Order summary</h2>
         <div className="divide-y divide-black/5">
           {lines.map((line) => (
-            <CartLineItem key={line.item.id} line={line} />
+            <CartLineItem key={line.item.id} line={line} variant="dark" />
           ))}
         </div>
-        <OrderSummary subtotal={subtotal} deliveryFee={DELIVERY_FEE} />
+        <OrderSummary subtotal={subtotal} deliveryFee={DELIVERY_FEE} variant="dark" />
       </div>
     </div>
   );

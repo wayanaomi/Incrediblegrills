@@ -6,9 +6,10 @@ import { useCart } from "@/lib/cart-context";
 import { formatNaira } from "@/lib/format";
 import type { CartLine } from "@/lib/types";
 
-export function CartLineItem({ line }: { line: CartLine }) {
+export function CartLineItem({ line, variant = "light" }: { line: CartLine; variant?: "light" | "dark" }) {
   const { increment, decrement, removeItem } = useCart();
   const { item, quantity } = line;
+  const isDark = variant === "dark";
 
   return (
     <div className="grid w-full min-w-0 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-2 py-3 sm:grid-cols-[64px_minmax(0,1fr)_auto] sm:gap-3">
@@ -19,10 +20,10 @@ export function CartLineItem({ line }: { line: CartLine }) {
       />
 
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-foreground">
+        <p className={`truncate text-sm font-semibold ${isDark ? "text-white" : "text-gray-900"}`}>
           {item.name}
         </p>
-        <p className="text-sm text-brand-700">
+        <p className={`text-sm font-semibold ${isDark ? "text-orange-300" : "text-[#a91b14]"}`}>
           {formatNaira(item.price)}
         </p>
       </div>
@@ -33,12 +34,12 @@ export function CartLineItem({ line }: { line: CartLine }) {
             type="button"
             onClick={() => decrement(item.id)}
             aria-label={`Remove one ${item.name}`}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-foreground/70 hover:bg-brand-50"
+            className={`flex h-7 w-7 items-center justify-center rounded-full ${isDark ? "text-gray-300 hover:bg-white/10" : "text-gray-700 hover:bg-brand-50"}`}
           >
             <Minus size={13} />
           </button>
 
-          <span className="min-w-5 text-center text-sm font-semibold tabular-nums">
+          <span className={`min-w-5 text-center text-sm font-semibold tabular-nums ${isDark ? "text-white" : "text-gray-900"}`}>
             {quantity}
           </span>
 
@@ -46,7 +47,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
             type="button"
             onClick={() => increment(item.id)}
             aria-label={`Add one more ${item.name}`}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-foreground/70 hover:bg-brand-50"
+            className={`flex h-7 w-7 items-center justify-center rounded-full ${isDark ? "text-gray-300 hover:bg-white/10" : "text-gray-700 hover:bg-brand-50"}`}
           >
             <Plus size={13} />
           </button>
@@ -56,7 +57,7 @@ export function CartLineItem({ line }: { line: CartLine }) {
           type="button"
           onClick={() => removeItem(item.id)}
           aria-label={`Remove ${item.name} from cart`}
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/40 hover:bg-red-50 hover:text-red-600"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-red-50 hover:text-red-600"
         >
           <Trash2 size={15} />
         </button>
